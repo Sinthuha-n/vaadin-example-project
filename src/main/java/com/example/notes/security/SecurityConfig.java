@@ -1,4 +1,4 @@
-package com.example.notes.security;
+/*package com.example.notes.security;
 
 import com.example.notes.views.LoginView;
 import com.vaadin.flow.spring.security.VaadinWebSecurity;
@@ -20,6 +20,38 @@ public class SecurityConfig extends VaadinWebSecurity {
         super.configure(http);
         setLoginView(http, LoginView.class);
     }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+*/
+package com.example.notes.security;
+
+import com.example.notes.views.LoginView;
+import com.vaadin.flow.spring.security.VaadinWebSecurity;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+public class SecurityConfig extends VaadinWebSecurity {
+
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -> auth
+                .requestMatchers("/register").permitAll()
+        );
+
+        super.configure(http);
+
+
+        setLoginView(http, LoginView.class);
+    }
+
 
     @Bean
     public PasswordEncoder passwordEncoder() {
