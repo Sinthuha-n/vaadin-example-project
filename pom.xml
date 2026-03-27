@@ -120,13 +120,9 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
-			</plugin>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
 				<version>3.3.4</version>
 				<configuration>
-					<mainClass>com.example.notes.application.CalendarApplication</mainClass>
+					<mainClass>com.example.notes.NotesApplication</mainClass>
 				</configuration>
 			</plugin>
 		</plugins>
